@@ -1,8 +1,16 @@
 {
   "versions": [
     {
+      "package_version": "3.0.10",
+      "download_url": "https://github.com/Ayden123kitten/Choo-Choo-Charles-PopTracker-Remake-Lite/archive/refs/tags/3.0.10.zip",
+      "sha256": "",
+      "changelog": [
+        "Fixed Core autotracking and added a setting for the Train Station Key."
+      ]
+    },
+    {
       "package_version": "3.0.9",
-      "download_url": "https://github.com/Ayden123kitten/Choo-Choo-Charles-PopTracker-Remake/releases/download/3.0.9/Choo-Choo-Charles-Tracker-Lite.zip",
+      "download_url": "https://github.com/Ayden123kitten/Choo-Choo-Charles-PopTracker-Remake-Lite/releases/download/3.0.9/Choo-Choo-Charles-Tracker-Lite.zip",
       "sha256": "91ae1f98aca4cf7a44c920375231b62a9832ca90393ea89dbc30cb3e91c5a82d",
       "changelog": [
         "Fixed resolution of the Train Station Key icon on the Worldmap, removed the No Notes Worldmap, and added Autotracking for the Train Station Key."
@@ -12,9 +20,7 @@
       "package_version": "3.0.8",
       "download_url": "https://github.com/Ayden123kitten/Choo-Choo-Charles-PopTracker-Lite-Remake-Lite/releases/download/3.0.8/Choo-Choo-Charles-Tracker-Lite.zip",
       "sha256": "f9f88fb0377d8153cce215ff4bc148610a3e883254c46029ed5895df5ef2f56c",
-      "changelog": [
-        "Update for 1.0.5."
-      ]
+      "changelog": ["Update for 1.0.5."]
     },
     {
       "package_version": "3.0.7",
