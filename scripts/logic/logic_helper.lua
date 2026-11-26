@@ -185,40 +185,40 @@ local scraps = Tracker:FindObjectForCode("scraps_toggle")
 local paint = Tracker:FindObjectForCode("paint_cans_toggle")
 local notes = Tracker:FindObjectForCode("notes_toggle")
 local cultists = Tracker:FindObjectForCode("cultists_toggle")
-local train_access = Tracker:FindObjectForCode("train_access_toggle")
-if scraps.CurrentStage == 0 and paint.CurrentStage == 0 and notes.CurrentStage == 0 and cultists.CurrentStage == 0 then
-    Tracker:AddLayouts("layouts/maps/maps_no_scraps_or_paint_or_notes_or_cultists.jsonc")
-    Tracker:AddLayouts("layouts/maps/worldmap_no_notes.jsonc")
+local key = Tracker:FindObjectForCode("start_station_key_toggle")
+if scraps.CurrentStage == 0 and paint.CurrentStage == 0 and notes.CurrentStage == 0 and cultists.CurrentStage == 0 and key.CurrentStage == 0 then
+    Tracker:AddLayouts("layouts/maps/maps_no_scraps_or_paint_or_notes_or_cultists_or_key.jsonc")
+    elseif scraps.CurrentStage == 0 and paint.CurrentStage == 0 and notes.CurrentStage == 0 and cultists.CurrentStage == 0 then
+        Tracker:AddLayouts("layouts/maps/maps_no_scraps_or_paint_or_notes_or_cultists.jsonc")
+    elseif scraps.CurrentStage == 0 and paint.CurrentStage == 0 and notes.CurrentStage == 0 and key.CurrentStage == 0 then
+        Tracker:AddLayouts("layouts/maps/maps_no_paint_or_scraps_or_notes_or_key.jsonc")
     elseif scraps.CurrentStage == 0 and paint.CurrentStage == 0 and notes.CurrentStage == 0 then
         Tracker:AddLayouts("layouts/maps/maps_no_paint_or_scraps_or_notes.jsonc")
-        Tracker:AddLayouts("layouts/maps/worldmap_no_notes.jsonc")
+    elseif scraps.CurrentStage == 0 and notes.CurrentStage == 0 and key.CurrentStage == 0 then
+        Tracker:AddLayouts("layouts/maps/maps_no_notes_or_scraps_or_key.jsonc")
     elseif scraps.CurrentStage == 0 and notes.CurrentStage == 0 then
         Tracker:AddLayouts("layouts/maps/maps_no_notes_or_scraps.jsonc")
-        Tracker:AddLayouts("layouts/maps/worldmap.jsonc")
     elseif scraps.CurrentStage == 0 and paint.CurrentStage == 0 then
         Tracker:AddLayouts("layouts/maps/maps_no_paint_or_scraps.jsonc")
-        Tracker:AddLayouts("layouts/maps/worldmap.jsonc")
     elseif scraps.CurrentStage == 0 and cultists.CurrentStage == 0 then
         Tracker:AddLayouts("layouts/maps/maps_no_scraps_or_cultists.jsonc")
-        Tracker:AddLayouts("layouts/maps/worldmap.jsonc")
+    elseif notes.CurrentStage == 0 and key.CurrentStage == 0 then
+        Tracker:AddLayouts("layouts/maps/maps_no_notes_or_key.jsonc")
     elseif notes.CurrentStage == 0 then
         Tracker:AddLayouts("layouts/maps/maps_no_notes.jsonc")
-        Tracker:AddLayouts("layouts/maps/worldmap_no_notes.jsonc")
     elseif scraps.CurrentStage == 0 then
         Tracker:AddLayouts("layouts/maps/maps_no_scraps.jsonc")
-        Tracker:AddLayouts("layouts/maps/worldmap.jsonc")
-    elseif scraps.CurrentStage == 1 and notes.CurrentStage == 1 and paint.CurrentStage == 1 then
+    else
         Tracker:AddLayouts("layouts/maps/maps.jsonc")
-        Tracker:AddLayouts("layouts/maps/worldmap.jsonc")
     end
 end
 
 function OnChangeCore()
 local mode = Tracker:FindObjectForCode("core_toggle")
 if mode.CurrentStage == 0 then
-        ScriptHost:AddScript("scripts/autotracking/location_mapping.lua")
+        ScriptHost:LoadScript("scripts/autotracking/location_mapping.lua")
     elseif mode.CurrentStage == 1 then
-        ScriptHost:AddScript("scripts/autotracking/location_mapping_core.lua")
+        ScriptHost:LoadScript("scripts/autotracking/location_mapping_core.lua")
     end
 end
 
@@ -233,3 +233,4 @@ ScriptHost:AddWatchForCode("scraps layout handler", "scraps_toggle", OnChangeMap
 ScriptHost:AddWatchForCode("paint cans layout handler", "paint_cans_toggle", OnChangeMaps)
 ScriptHost:AddWatchForCode("cultists layout handler", "cultists_toggle", OnChangeMaps)
 ScriptHost:AddWatchForCode("core layout handler", "core_toggle", OnChangeCore)
+ScriptHost:AddWatchForCode("start station key layout handler", "start_station_key_toggle", OnChangeMaps)
